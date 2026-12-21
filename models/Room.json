@@ -1,0 +1,23 @@
+{
+  "@id": "dtmi:poc:Room;1",
+  "@type": "Interface",
+  "@context": "dtmi:dtdl:context;2",
+  "displayName": "Room",
+  "contents": [
+    {
+      "@type": "Property",
+      "name": "name",
+      "schema": "string"
+    },
+    {
+      "@type": "Property",
+      "name": "areaSqFt",
+      "schema": "double"
+    },
+    {
+      "@type": "Relationship",
+      "name": "contains",
+      "target": "dtmi:poc:Thermostat;1"
+    }
+  ]
+}

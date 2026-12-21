@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Digital Twins Practice POC</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <p class="eyebrow">Practice POC · DTDL + twin graph</p>
+      <h1>HQ Office Digital Twin</h1>
+    </div>
+    <div class="header-actions">
+      <label class="live-toggle">
+        <input id="liveToggle" type="checkbox" checked />
+        Live telemetry
+      </label>
+      <button id="tickBtn" type="button">Tick once</button>
+    </div>
+  </header>
+
+  <section class="stats" id="stats"></section>
+
+  <main>
+    <article class="panel">
+      <h2>Twin graph</h2>
+      <p class="hint">Building → Floor → Room → Thermostat, using DTDL relationships.</p>
+      <div id="graph" class="graph"></div>
+    </article>
+
+    <article class="panel">
+      <h2>Query twins</h2>
+      <p class="hint">Same idea as Azure Digital Twins query language.</p>
+      <form id="queryForm">
+        <input
+          id="queryInput"
+          value="SELECT * FROM digitaltwins WHERE temperature > 25"
+          spellcheck="false"
+        />
+        <button type="submit">Run query</button>
+      </form>
+      <pre id="queryResult"></pre>
+    </article>
+
+    <article class="panel">
+      <h2>Selected twin</h2>
+      <div id="selected">Click a node in the graph.</div>
+    </article>
+
+    <article class="panel">
+      <h2>DTDL models</h2>
+      <div id="models" class="models"></div>
+    </article>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

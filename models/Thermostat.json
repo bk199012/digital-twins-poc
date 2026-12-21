@@ -1,0 +1,38 @@
+{
+  "@id": "dtmi:poc:Thermostat;1",
+  "@type": "Interface",
+  "@context": "dtmi:dtdl:context;2",
+  "displayName": "Thermostat",
+  "description": "A thermostat that reports temperature and can be reset.",
+  "contents": [
+    {
+      "@type": "Property",
+      "name": "temperature",
+      "schema": "double",
+      "writable": true
+    },
+    {
+      "@type": "Property",
+      "name": "humidity",
+      "schema": "double"
+    },
+    {
+      "@type": "Property",
+      "name": "status",
+      "schema": "string"
+    },
+    {
+      "@type": "Telemetry",
+      "name": "currentTemperature",
+      "schema": "double"
+    },
+    {
+      "@type": "Command",
+      "name": "reset",
+      "request": {
+        "name": "resetTime",
+        "schema": "dateTime"
+      }
+    }
+  ]
+}
